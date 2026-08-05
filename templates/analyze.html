@@ -44,6 +44,26 @@
                             placeholder="Type or paste a sentence in the selected language..."
                             maxlength="1000"
                         ></textarea>
+
+                        <!-- Virtual Keyboard Toggle -->
+                        <div class="mt-3">
+                            <button
+                                type="button"
+                                id="toggleKeyboard"
+                                class="btn btn-outline-primary"
+                            >
+                                ⌨ Show Virtual Keyboard
+                            </button>
+                        </div>
+
+                        <!-- Virtual Keyboard -->
+                        <div
+                            id="keyboardContainer"
+                            class="mt-3"
+                            style="display:none;"
+                        >
+                            <div class="simple-keyboard"></div>
+                        </div>
                     </div>
 
                     <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
@@ -85,4 +105,36 @@
 
 {% block extra_js %}
 <script src="{{ url_for('static', filename='js/analyze.js') }}"></script>
+
+<script>
+const Keyboard = window.SimpleKeyboard.default;
+
+const keyboard = new Keyboard({
+    onChange: input => {
+        document.getElementById("text-input").value = input;
+    },
+    onKeyPress: button => {
+        console.log(button);
+    }
+});
+
+const textarea = document.getElementById("text-input");
+
+textarea.addEventListener("input", () => {
+    keyboard.setInput(textarea.value);
+});
+
+const toggleButton = document.getElementById("toggleKeyboard");
+const keyboardContainer = document.getElementById("keyboardContainer");
+
+toggleButton.addEventListener("click", () => {
+    if (keyboardContainer.style.display === "none") {
+        keyboardContainer.style.display = "block";
+        toggleButton.innerHTML = "⌨ Hide Virtual Keyboard";
+    } else {
+        keyboardContainer.style.display = "none";
+        toggleButton.innerHTML = "⌨ Show Virtual Keyboard";
+    }
+});
+</script>
 {% endblock %}
