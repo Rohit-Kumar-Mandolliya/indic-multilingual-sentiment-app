@@ -47,5 +47,4 @@ python app.py
 
 ## Author
 
-Pruthvi Sharma
 Rohit Kumar
