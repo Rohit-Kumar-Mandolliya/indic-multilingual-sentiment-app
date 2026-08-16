@@ -1,5 +1,12 @@
 {% extends "base.html" %}
 
+{% block extra_css %}
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/keyboard.css') }}">
+
+{% endblock %}
+
 {% block title %}Analyze Text — VaaniSense{% endblock %}
 
 {% block content %}
@@ -45,26 +52,232 @@
                             maxlength="1000"
                         ></textarea>
 
-                        <!-- Virtual Keyboard Toggle -->
-                        <div class="mt-3">
-                            <button
-                                type="button"
-                                id="toggleKeyboard"
-                                class="btn btn-outline-primary"
-                            >
-                                ⌨ Show Virtual Keyboard
-                            </button>
-                        </div>
 
-                        <!-- Virtual Keyboard -->
+
+
+                        <style>
+                        #keyboardContainer {
+                            width: 100%;
+                            display: flex;
+                            justify-content: center;
+                            margin-top: 18px;
+                        }
+
+/* ==========================================
+   Compact Laptop-Style Virtual Keyboard
+   ========================================== */
+
+                        #keyboardContainer {
+                            width: 100%;
+                            display: flex;
+                            justify-content: center;
+                            margin-top: 14px;
+                        }
+
+                        .virtual-keyboard {
+                            width: fit-content;
+                            max-width: 100%;
+
+                            padding: 10px 12px;
+
+                            background: #ffffff;
+
+                            border: 1px solid #dedbea;
+                            border-radius: 12px;
+
+                            box-shadow:
+                                0 5px 18px rgba(60, 45, 110, 0.10);
+                        }
+
+                        /* Keyboard rows */
+
+                        .keyboard-row {
+                            display: flex;
+                            justify-content: center;
+
+                            gap: 4px;
+                            margin-bottom: 4px;
+                        }
+
+                        .keyboard-row:last-child {
+                            margin-bottom: 0;
+                        }
+
+                        /* Normal laptop-style key */
+
+                        .keyboard-key {
+                            width: 34px;
+                            height: 32px;
+
+                            padding: 0;
+
+                            border: 1px solid #d7d5df;
+                            border-radius: 5px;
+
+                            background: linear-gradient(
+                                180deg,
+                                #ffffff 0%,
+                                #f2f1f5 100%
+                            );
+
+                            color: #3e3a48;
+
+                            font-size: 13px;
+                            font-weight: 500;
+
+                            cursor: pointer;
+
+                            box-shadow:
+                                0 2px 0 #cfccd6,
+                                0 3px 5px rgba(0, 0, 0, 0.07);
+
+                            transition: all 0.1s ease;
+                        }
+
+                        /* Hover */
+
+                        .keyboard-key:hover {
+                            background: linear-gradient(
+                                180deg,
+                                #ffffff 0%,
+                                #eeeaff 100%
+                            );
+
+                            color: #6246d8;
+
+                            transform: translateY(-1px);
+
+                            box-shadow:
+                                0 3px 0 #d0cbe0,
+                                0 5px 8px rgba(98, 70, 216, 0.12);
+                        }
+
+                        /* Press */
+
+                        .keyboard-key:active {
+                            transform: translateY(2px);
+
+                            box-shadow:
+                                0 1px 0 #cfccd6;
+                        }
+
+                        /* Space */
+
+                        .keyboard-key.space-key {
+                            width: 120px;
+                        }
+
+                        /* Backspace */
+
+                        .keyboard-key.backspace-key {
+                            width: 48px;
+                        }
+
+                        /* Delete */
+
+                        .keyboard-key.delete-key {
+                            width: 34px;
+                        }
+
+                        .keyboard-row {
+                            display: flex;
+                            justify-content: center;
+                            gap: 6px;
+                            margin-bottom: 6px;
+                        }
+
+                        .keyboard-row:last-child {
+                            margin-bottom: 0;
+                        }
+
+                        .keyboard-key {
+                            width: 42px;
+                            height: 38px;
+                            padding: 0;
+
+                            border: 1px solid #d8d4e2;
+                            border-radius: 7px;
+
+                            background: linear-gradient(
+                                180deg,
+                                #ffffff 0%,
+                                #f1eff7 100%
+                            );
+
+                            color: #403b4d;
+
+                            font-size: 15px;
+                            font-weight: 500;
+
+                            cursor: pointer;
+
+                            box-shadow:
+                                0 3px 0 #d4d0dd,
+                                0 5px 8px rgba(0, 0, 0, 0.08);
+
+                            transition: all 0.12s ease;
+                        }
+
+                        .keyboard-key:hover {
+                            background: #eeeaff;
+                            color: #6246d8;
+                            transform: translateY(-2px);
+
+                            box-shadow:
+                                0 5px 0 #d0c8e8,
+                                0 8px 12px rgba(98, 70, 216, 0.15);
+                        }
+
+                        .keyboard-key:active {
+                            transform: translateY(2px);
+                            box-shadow: 0 1px 0 #d4d0dd;
+                        }
+
+                        /* Space */
+                        .keyboard-key.space-key {
+                            width: 150px;
+                        }
+
+                        .keyboard-key.backspace-key {
+                            width: 58px;
+                        }
+
+                        .keyboard-key.delete-key {
+                            width: 42px;
+                        }
+
+                        @media (max-width: 600px) {
+
+                            .virtual-keyboard {
+                                padding: 8px;
+                            }
+
+                            .keyboard-row {
+                                gap: 3px;
+                            }
+
+                            .keyboard-key {
+                                width: 32px;
+                                height: 34px;
+                                font-size: 13px;
+                            }
+
+                            .keyboard-key:nth-last-child(2) {
+                                width: 100px;
+                            }
+
+                            .keyboard-key:last-child {
+                                width: 45px;
+                            }
+                        }
+                        </style>
+                        <!-- Automatic Virtual Keyboard -->
                         <div
                             id="keyboardContainer"
                             class="mt-3"
-                            style="display:none;"
                         >
                             <div class="simple-keyboard"></div>
                         </div>
-                    </div>
 
                     <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
                         <div class="d-flex gap-2 flex-wrap">
@@ -104,37 +317,8 @@
 {% endblock %}
 
 {% block extra_js %}
+
 <script src="{{ url_for('static', filename='js/analyze.js') }}"></script>
+<script src="{{ url_for('static', filename='js/virtual-keyboard.js') }}"></script>
 
-<script>
-const Keyboard = window.SimpleKeyboard.default;
-
-const keyboard = new Keyboard({
-    onChange: input => {
-        document.getElementById("text-input").value = input;
-    },
-    onKeyPress: button => {
-        console.log(button);
-    }
-});
-
-const textarea = document.getElementById("text-input");
-
-textarea.addEventListener("input", () => {
-    keyboard.setInput(textarea.value);
-});
-
-const toggleButton = document.getElementById("toggleKeyboard");
-const keyboardContainer = document.getElementById("keyboardContainer");
-
-toggleButton.addEventListener("click", () => {
-    if (keyboardContainer.style.display === "none") {
-        keyboardContainer.style.display = "block";
-        toggleButton.innerHTML = "⌨ Hide Virtual Keyboard";
-    } else {
-        keyboardContainer.style.display = "none";
-        toggleButton.innerHTML = "⌨ Show Virtual Keyboard";
-    }
-});
-</script>
 {% endblock %}

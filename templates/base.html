@@ -20,6 +20,10 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='css/animations.css') }}">
 
     {% block extra_head %}{% endblock %}
+    <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/simple-keyboard@latest/build/css/index.css"
+    />
 </head>
 <body>
 
@@ -28,7 +32,7 @@
         <div class="container">
             <a class="navbar-brand vs-brand" href="{{ url_for('home') }}">
                 <span class="vs-brand-icon"><i class="fa-solid fa-language"></i></span>
-                Vaani<span class="vs-brand-accent">Sense</span>
+                BHU<span class="vs-brand-accent">Bert</span>
             </a>
 
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#vsNavbarNav"
@@ -140,5 +144,7 @@
     <!-- Project scripts -->
     <script src="{{ url_for('static', filename='js/main.js') }}"></script>
     {% block extra_js %}{% endblock %}
+
+    <script src="https://cdn.jsdelivr.net/npm/simple-keyboard@latest/build/index.js"></script>
 </body>
 </html>
