@@ -1,5 +1,5 @@
 // ==========================================
-// VaaniSense Virtual Keyboard
+// BHU Bert Virtual Keyboard
 // Step 1: Hindi keyboard
 // ==========================================
 
