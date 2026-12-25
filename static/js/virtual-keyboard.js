@@ -215,7 +215,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
     console.log("Selected language:", selectedLanguage);
 
-    if (selectedLanguage === "hindi") {
+    // Bhojpuri is also written in Devanagari, so it uses the Hindi layout
+    if (selectedLanguage === "hindi" || selectedLanguage === "bhojpuri") {
 
         createKeyboard(hindiKeyboard);
 
