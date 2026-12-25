@@ -48,6 +48,7 @@ app.secret_key = "replace-this-with-a-real-secret-key-in-production"  # TODO: mo
 # List of languages supported by the UI (must match keys your model understands)
 SUPPORTED_LANGUAGES = [
     {"code": "hindi", "label": "Hindi", "native": "हिन्दी"},
+    {"code": "bhojpuri", "label": "Bhojpuri", "native": "भोजपुरी"},
     {"code": "english", "label": "English", "native": "English"},
     {"code": "gujarati", "label": "Gujarati", "native": "ગુજરાતી"},
     {"code": "marathi", "label": "Marathi", "native": "मराठी"},

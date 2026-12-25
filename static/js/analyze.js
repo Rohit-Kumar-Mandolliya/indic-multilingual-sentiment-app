@@ -31,6 +31,7 @@ document.addEventListener("DOMContentLoaded", function () {
     // to help demo the app quickly — not related to the ML model itself.
     const SAMPLE_TEXT = {
         hindi: "यह फिल्म वाकई शानदार थी, मुझे बहुत पसंद आई!",
+        bhojpuri: "ई फिल्म बहुत बढ़िया बा, हमके बहुत मजा आइल!",
         english: "This product completely exceeded my expectations, I love it!",
         gujarati: "આ સેવા ખૂબ જ નિરાશાજનક હતી.",
         marathi: "हा अनुभव खूपच छान होता, धन्यवाद!",
