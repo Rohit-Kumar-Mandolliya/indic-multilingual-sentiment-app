@@ -214,7 +214,7 @@ def api_analyze():
         "id": 12,
         "prediction": "Positive",
         "confidence": 0.98,
-        "probabilities": {"Positive": 0.98, "Negative": 0.02},
+        "probabilities": {"Negative": 0.01, "Positive": 0.98, "Neutral": 0.01},
         "text": "...",
         "language": "hindi"
     }

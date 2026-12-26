@@ -11,6 +11,7 @@
      --vs-border         #EDEBF7  (hairline borders)
      --vs-success        #22C55E  (positive sentiment)
      --vs-danger         #EF4444  (negative sentiment)
+     --vs-neutral        #F59E0B  (neutral sentiment)
 
    Typography: Poppins for everything (300–800 weights loaded in base.html).
    ============================================================================= */
@@ -30,6 +31,8 @@
     --vs-success-light: #EAFBF1;
     --vs-danger: #EF4444;
     --vs-danger-light: #FDECEC;
+    --vs-neutral: #F59E0B;
+    --vs-neutral-light: #FEF3C7;
 
     --vs-radius-sm: 10px;
     --vs-radius-md: 16px;
@@ -700,6 +703,11 @@ textarea.vs-form-control {
     color: #B91C1C;
 }
 
+.vs-result-badge-neutral {
+    background: var(--vs-neutral-light);
+    color: #B45309;
+}
+
 .vs-progress {
     height: 14px;
     border-radius: var(--vs-radius-pill);
@@ -719,6 +727,10 @@ textarea.vs-form-control {
 
 .vs-progress-bar-negative {
     background: linear-gradient(90deg, #F87171, #EF4444);
+}
+
+.vs-progress-bar-neutral {
+    background: linear-gradient(90deg, #FBBF24, #F59E0B);
 }
 
 .vs-input-text-box {
@@ -817,6 +829,11 @@ textarea.vs-form-control {
 .vs-badge-sentiment-negative {
     background: var(--vs-danger-light);
     color: #B91C1C;
+}
+
+.vs-badge-sentiment-neutral {
+    background: var(--vs-neutral-light);
+    color: #B45309;
 }
 
 .vs-empty-state {

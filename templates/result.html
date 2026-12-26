@@ -5,7 +5,7 @@
 {% block content %}
 
 {% set lang_info = supported_languages | selectattr('code', 'equalto', record.language) | list | first %}
-{% set is_positive = record.prediction | lower == 'positive' %}
+{% set sentiment_class = record.prediction | lower %}
 
 <section class="vs-section" style="padding-top: 3.5rem;">
     <div class="container">
@@ -19,11 +19,11 @@
 
                 <div class="vs-card p-4 p-md-5 text-center mb-4">
                     <div class="vs-result-emoji vs-pop-in mb-3">
-                        {% if is_positive %}😊{% else %}😞{% endif %}
+                        {% if sentiment_class == 'positive' %}😊{% elif sentiment_class == 'neutral' %}😐{% else %}😞{% endif %}
                     </div>
 
-                    <span class="vs-result-badge {{ 'vs-result-badge-positive' if is_positive else 'vs-result-badge-negative' }} mb-3">
-                        <i class="fa-solid {{ 'fa-thumbs-up' if is_positive else 'fa-thumbs-down' }}"></i>
+                    <span class="vs-result-badge vs-result-badge-{{ sentiment_class }} mb-3">
+                        <i class="fa-solid {{ 'fa-thumbs-up' if sentiment_class == 'positive' else ('fa-face-meh' if sentiment_class == 'neutral' else 'fa-thumbs-down') }}"></i>
                         {{ record.prediction }}
                     </span>
 
@@ -39,7 +39,7 @@
                         </div>
                         <div class="vs-progress">
                             <div
-                                class="vs-progress-bar {{ 'vs-progress-bar-positive' if is_positive else 'vs-progress-bar-negative' }} vs-progress-bar-animated"
+                                class="vs-progress-bar vs-progress-bar-{{ sentiment_class }} vs-progress-bar-animated"
                                 data-target-width="{{ (record.confidence * 100) | round(1) }}"
                             ></div>
                         </div>
@@ -51,7 +51,7 @@
                         <div class="vs-card p-4 h-100">
                             <h3 class="vs-feature-title mb-3"><i class="fa-solid fa-chart-pie me-2" style="color:var(--vs-primary);"></i>Probability breakdown</h3>
                             {% for label, value in probabilities.items() %}
-                                {% set prob_positive = label | lower == 'positive' %}
+                                {% set prob_class = label | lower %}
                                 <div class="mb-3">
                                     <div class="d-flex justify-content-between mb-1" style="font-size:0.9rem;">
                                         <span>{{ label }}</span>
@@ -59,7 +59,7 @@
                                     </div>
                                     <div class="vs-progress" style="height: 10px;">
                                         <div
-                                            class="vs-progress-bar {{ 'vs-progress-bar-positive' if prob_positive else 'vs-progress-bar-negative' }} vs-progress-bar-animated"
+                                            class="vs-progress-bar vs-progress-bar-{{ prob_class }} vs-progress-bar-animated"
                                             data-target-width="{{ (value * 100) | round(1) }}"
                                         ></div>
                                     </div>
@@ -78,7 +78,7 @@
                                 </li>
                                 <li class="d-flex justify-content-between py-2 border-bottom">
                                     <span class="vs-text-muted">Prediction</span>
-                                    <span class="vs-badge-sentiment {{ 'vs-badge-sentiment-positive' if is_positive else 'vs-badge-sentiment-negative' }}">{{ record.prediction }}</span>
+                                    <span class="vs-badge-sentiment vs-badge-sentiment-{{ sentiment_class }}">{{ record.prediction }}</span>
                                 </li>
                                 <li class="d-flex justify-content-between py-2 border-bottom">
                                     <span class="vs-text-muted">Confidence</span>

@@ -80,12 +80,12 @@
                     </thead>
                     <tbody>
                         {% for record in records %}
-                            {% set is_positive = record.prediction | lower == 'positive' %}
+                            {% set sentiment_class = record.prediction | lower %}
                             <tr>
                                 <td class="vs-table-text-cell" title="{{ record.text }}">{{ record.text }}</td>
                                 <td><span class="vs-badge-lang">{{ record.language }}</span></td>
                                 <td>
-                                    <span class="vs-badge-sentiment {{ 'vs-badge-sentiment-positive' if is_positive else 'vs-badge-sentiment-negative' }}">
+                                    <span class="vs-badge-sentiment vs-badge-sentiment-{{ sentiment_class }}">
                                         {{ record.prediction }}
                                     </span>
                                 </td>
